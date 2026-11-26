@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0D1C15;
+  --color-ink-2: #132920;
+  --color-ink-3: #1A352A;
+  --color-paper: #EAFCF4;
+  --color-paper-dim: #A9C9BA;
+  --color-muted: #6F8F7D;
+  --color-mark: #2CEAA3;
+  --color-mark-dim: #28965A;
+  --color-teal: #7CFEF0;
+  --color-mark-hover: #6BFFB8;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Base ────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+/* ─── Focus states ────────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: 2px solid var(--color-mark);
+  outline-offset: 2px;
+}
+
+/* ─── Selection ───────────────────────────────────────────────── */
+
+::selection {
+  background-color: var(--color-mark);
+  color: var(--color-ink);
+}
+
+/* ─── Scrollbar styling ──────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ─── Custom cursor hide on touch / reduced motion ───────────── */
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* ─── Progressive enhancement: pre-reveal state ─────────────── */
+
+.pre-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pre-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ─── Highlighter sweep keyframe ─────────────────────────────── */
+
+@keyframes highlighter-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ─── Layout Utilities ───────────────────────────────────────── */
+
+.section-asymmetric-left {
+  padding-right: 10%;
+}
+
+.section-asymmetric-right {
+  padding-left: 10%;
+}
+
+@media (max-width: 1024px) {
+  .section-asymmetric-left,
+  .section-asymmetric-right {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
